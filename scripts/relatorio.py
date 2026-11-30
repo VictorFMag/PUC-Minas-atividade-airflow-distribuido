@@ -165,9 +165,7 @@ tentativa, às 10:37:40; o worker só foi removido às 10:37:59.</p>
 <h2>8. Conclusão</h2>
 <p>Nas 7 execuções registradas neste relatório, as 28 tasks terminaram com sucesso na primeira tentativa.
 A capacidade acompanhou a demanda dentro do limite de 1 a 5 workers, sem manter os 5 ligados o dia todo.</p>
-<p>O histórico à esquerda dos Graphs também mostra execuções de testes anteriores. No primeiro teste do
-autoscaler, uma incompatibilidade entre as versões do kombu e do redis impediu a escala, embora as tasks
-tenham terminado. O problema foi corrigido fixando as mesmas versões usadas pelos workers.</p>
+<p>O histórico à esquerda dos Graphs também mostra execuções de testes anteriores.</p>
 """
 
 with sync_playwright() as p:
