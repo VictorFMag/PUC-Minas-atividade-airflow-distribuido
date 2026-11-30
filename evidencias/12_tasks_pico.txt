@@ -1,0 +1,24 @@
+    run_id    |      task_id      |  state  | tentativa |    worker    |  inicio  |   fim    | fila_s 
+--------------+-------------------+---------+-----------+--------------+----------+----------+--------
+ pico_final_1 | capturar_users    | success |         1 | 69ea90b75084 | 09:53:15 | 09:53:55 |   27.4
+ pico_final_1 | capturar_carts    | success |         1 | 340326a0f562 | 09:53:15 | 09:53:56 |   27.8
+ pico_final_1 | capturar_products | success |         1 | 69ea90b75084 | 09:53:56 | 09:54:37 |   68.7
+ pico_final_1 | consolidar        | success |         1 | c343a4d704c8 | 09:54:37 | 09:54:38 |    0.5
+ pico_final_2 | capturar_users    | success |         1 | 9b4804e7e226 | 09:52:48 | 09:53:29 |    0.6
+ pico_final_2 | capturar_carts    | success |         1 | 9b4804e7e226 | 09:52:48 | 09:53:29 |    0.6
+ pico_final_2 | capturar_products | success |         1 | c343a4d704c8 | 09:53:15 | 09:53:56 |   28.2
+ pico_final_2 | consolidar        | success |         1 | 340326a0f562 | 09:53:57 | 09:53:57 |    0.4
+ pico_final_3 | capturar_carts    | success |         1 | ffe0539eb83f | 09:53:15 | 09:53:56 |   28.1
+ pico_final_3 | capturar_products | success |         1 | 9b4804e7e226 | 09:53:30 | 09:54:10 |   42.4
+ pico_final_3 | capturar_users    | success |         1 | 9b4804e7e226 | 09:53:30 | 09:54:10 |   42.6
+ pico_final_3 | consolidar        | success |         1 | ffe0539eb83f | 09:54:11 | 09:54:11 |    0.4
+ pico_final_4 | capturar_users    | success |         1 | 69ea90b75084 | 09:53:15 | 09:53:55 |   27.4
+ pico_final_4 | capturar_carts    | success |         1 | c343a4d704c8 | 09:53:15 | 09:53:56 |   28.2
+ pico_final_4 | capturar_products | success |         1 | 340326a0f562 | 09:53:56 | 09:54:37 |   69.1
+ pico_final_4 | consolidar        | success |         1 | 9b4804e7e226 | 09:54:38 | 09:54:39 |    0.4
+ pico_final_5 | capturar_users    | success |         1 | 340326a0f562 | 09:53:15 | 09:53:56 |   27.8
+ pico_final_5 | capturar_products | success |         1 | ffe0539eb83f | 09:53:15 | 09:53:56 |   28.1
+ pico_final_5 | capturar_carts    | success |         1 | 69ea90b75084 | 09:53:56 | 09:54:37 |   68.7
+ pico_final_5 | consolidar        | success |         1 | 9b4804e7e226 | 09:54:37 | 09:54:38 |    0.4
+(20 rows)
+

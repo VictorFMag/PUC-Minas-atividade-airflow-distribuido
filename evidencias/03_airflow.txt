@@ -1,0 +1,62 @@
+$ docker compose -f docker-compose.base.yml -f docker-compose.fixo.yml up -d airflow-webserver airflow-scheduler flower
+ Container calango-marketplace-db-1 Running 
+ Container calango-redis-1 Running 
+ Container calango-postgres-1 Running 
+ Container calango-flower-1 Creating 
+ Container calango-airflow-scheduler-1 Creating 
+ Container calango-airflow-webserver-1 Creating 
+ Container calango-airflow-webserver-1 Created 
+ Container calango-airflow-scheduler-1 Created 
+ Container calango-flower-1 Created 
+ Container calango-postgres-1 Waiting 
+ Container calango-marketplace-db-1 Waiting 
+ Container calango-redis-1 Waiting 
+ Container calango-redis-1 Healthy 
+ Container calango-marketplace-db-1 Healthy 
+ Container calango-postgres-1 Healthy 
+ Container calango-airflow-init-1 Starting 
+ Container calango-airflow-init-1 Started 
+ Container calango-airflow-init-1 Waiting 
+ Container calango-airflow-init-1 Exited 
+ Container calango-flower-1 Starting 
+ Container calango-airflow-webserver-1 Starting 
+ Container calango-airflow-scheduler-1 Starting 
+ Container calango-flower-1 Started 
+ Container calango-airflow-webserver-1 Started 
+ Container calango-airflow-scheduler-1 Started 
+
+$ docker compose -f docker-compose.base.yml -f docker-compose.fixo.yml up -d --wait airflow-webserver
+ Container calango-marketplace-db-1 Running 
+ Container calango-redis-1 Running 
+ Container calango-airflow-webserver-1 Running 
+ Container calango-postgres-1 Running 
+ Container calango-marketplace-db-1 Waiting 
+ Container calango-postgres-1 Waiting 
+ Container calango-redis-1 Waiting 
+ Container calango-redis-1 Healthy 
+ Container calango-postgres-1 Healthy 
+ Container calango-marketplace-db-1 Healthy 
+ Container calango-airflow-init-1 Starting 
+ Container calango-airflow-init-1 Started 
+ Container calango-airflow-init-1 Waiting 
+ Container calango-airflow-init-1 Exited 
+ Container calango-airflow-init-1 Waiting 
+ Container calango-marketplace-db-1 Waiting 
+ Container calango-redis-1 Waiting 
+ Container calango-airflow-webserver-1 Waiting 
+ Container calango-postgres-1 Waiting 
+ Container calango-airflow-init-1 Exited 
+ Container calango-postgres-1 Healthy 
+ Container calango-marketplace-db-1 Healthy 
+ Container calango-redis-1 Healthy 
+ Container calango-airflow-webserver-1 Healthy 
+
+$ docker compose -f docker-compose.base.yml -f docker-compose.fixo.yml ps
+NAME                          IMAGE                    COMMAND                  SERVICE             CREATED              STATUS                        PORTS
+calango-airflow-scheduler-1   calango-airflow:2.10.5   "/usr/bin/dumb-init …"   airflow-scheduler   42 seconds ago       Up 31 seconds                 8080/tcp
+calango-airflow-webserver-1   calango-airflow:2.10.5   "/usr/bin/dumb-init …"   airflow-webserver   42 seconds ago       Up 31 seconds (healthy)       127.0.0.1:8080->8080/tcp
+calango-flower-1              calango-airflow:2.10.5   "/usr/bin/dumb-init …"   flower              42 seconds ago       Up 31 seconds                 127.0.0.1:5555->5555/tcp
+calango-marketplace-db-1      postgres:16-alpine       "docker-entrypoint.s…"   marketplace-db      About a minute ago   Up About a minute (healthy)   5432/tcp
+calango-postgres-1            postgres:16-alpine       "docker-entrypoint.s…"   postgres            About a minute ago   Up About a minute (healthy)   5432/tcp
+calango-redis-1               redis:7.2-alpine         "docker-entrypoint.s…"   redis               About a minute ago   Up About a minute (healthy)   6379/tcp
+

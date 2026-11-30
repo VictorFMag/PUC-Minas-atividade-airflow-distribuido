@@ -1,0 +1,21 @@
+# tasks da execucao fixo_3_workers (banco do Airflow)
+     run_id     |      task_id      |  state  | tentativa |    worker    |  inicio  |   fim    | fila_s 
+----------------+-------------------+---------+-----------+--------------+----------+----------+--------
+ fixo_3_workers | capturar_users    | success |         1 | e950c53bd882 | 09:28:35 | 09:28:56 |    0.5
+ fixo_3_workers | capturar_carts    | success |         1 | 947dbe20316a | 09:28:35 | 09:28:56 |    0.5
+ fixo_3_workers | capturar_products | success |         1 | 9b84cea11764 | 09:28:35 | 09:28:56 |    0.5
+ fixo_3_workers | consolidar        | success |         1 | 9b84cea11764 | 09:28:57 | 09:28:57 |    0.4
+(4 rows)
+
+# banco marketplace
+ users | products | carts | cart_items 
+-------+----------+-------+------------
+    10 |       20 |     7 |         14
+(1 row)
+
+                run_id                | users_count | products_count | carts_count | orphan_items | total_sales 
+--------------------------------------+-------------+----------------+-------------+--------------+-------------
+ scheduled__2026-11-29T09:00:00+00:00 |          10 |             20 |           7 |            0 |     4691.27
+ fixo_3_workers                       |          10 |             20 |           7 |            0 |     4691.27
+(2 rows)
+

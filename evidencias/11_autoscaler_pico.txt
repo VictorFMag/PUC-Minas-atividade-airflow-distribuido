@@ -1,0 +1,53 @@
+09:52:45 fila=0 ocupadas=0 demanda=0 workers=1 desejado=1
+09:52:54 fila=13 ocupadas=2 demanda=15 workers=1 desejado=5
+09:52:54 ESCALANDO PARA CIMA 1 -> 5
+09:53:05 fila=13 ocupadas=2 demanda=15 workers=5 desejado=5
+09:53:14 fila=11 ocupadas=2 demanda=13 workers=5 desejado=5
+09:53:23 fila=5 ocupadas=10 demanda=15 workers=5 desejado=5
+09:53:33 fila=3 ocupadas=10 demanda=13 workers=5 desejado=5
+09:53:42 fila=3 ocupadas=10 demanda=13 workers=5 desejado=5
+09:53:51 fila=3 ocupadas=10 demanda=13 workers=5 desejado=5
+09:54:00 fila=0 ocupadas=8 demanda=8 workers=5 desejado=4
+09:54:10 fila=0 ocupadas=5 demanda=5 workers=5 desejado=3
+09:54:19 fila=0 ocupadas=3 demanda=3 workers=5 desejado=2
+09:54:28 fila=0 ocupadas=3 demanda=3 workers=5 desejado=2
+09:54:37 fila=0 ocupadas=3 demanda=3 workers=5 desejado=2
+09:54:37 ESCALANDO PARA BAIXO 5 -> 4 (alvo: calango-airflow-worker-4)
+09:54:47 fila=0 ocupadas=0 demanda=0 workers=5 desejado=1 (1 drenando)
+09:54:47 DRENANDO calango-airflow-worker-4 tasks_restantes=0
+09:54:56 fila=0 ocupadas=0 demanda=0 workers=5 desejado=1 (1 drenando)
+09:54:56 PARANDO calango-airflow-worker-4 (vazio; SIGTERM / warm shutdown)
+09:54:59 REMOVIDO calango-airflow-worker-4
+09:55:08 fila=0 ocupadas=0 demanda=0 workers=4 desejado=1
+09:55:17 fila=0 ocupadas=0 demanda=0 workers=4 desejado=1
+09:55:26 fila=0 ocupadas=0 demanda=0 workers=4 desejado=1
+09:55:35 fila=0 ocupadas=0 demanda=0 workers=4 desejado=1
+09:55:35 ESCALANDO PARA BAIXO 4 -> 3 (alvo: calango-airflow-worker-3)
+09:55:45 fila=0 ocupadas=0 demanda=0 workers=4 desejado=1 (1 drenando)
+09:55:45 DRENANDO calango-airflow-worker-3 tasks_restantes=0
+09:55:54 fila=0 ocupadas=0 demanda=0 workers=4 desejado=1 (1 drenando)
+09:55:54 PARANDO calango-airflow-worker-3 (vazio; SIGTERM / warm shutdown)
+09:55:56 REMOVIDO calango-airflow-worker-3
+09:56:06 fila=0 ocupadas=0 demanda=0 workers=3 desejado=1
+09:56:15 fila=0 ocupadas=0 demanda=0 workers=3 desejado=1
+09:56:24 fila=0 ocupadas=0 demanda=0 workers=3 desejado=1
+09:56:33 fila=0 ocupadas=0 demanda=0 workers=3 desejado=1
+09:56:33 ESCALANDO PARA BAIXO 3 -> 2 (alvo: calango-airflow-worker-5)
+09:56:42 fila=0 ocupadas=0 demanda=0 workers=3 desejado=1 (1 drenando)
+09:56:42 DRENANDO calango-airflow-worker-5 tasks_restantes=0
+09:56:51 fila=0 ocupadas=0 demanda=0 workers=3 desejado=1 (1 drenando)
+09:56:51 PARANDO calango-airflow-worker-5 (vazio; SIGTERM / warm shutdown)
+09:56:54 REMOVIDO calango-airflow-worker-5
+09:57:03 fila=0 ocupadas=0 demanda=0 workers=2 desejado=1
+09:57:12 fila=0 ocupadas=0 demanda=0 workers=2 desejado=1
+09:57:21 fila=0 ocupadas=0 demanda=0 workers=2 desejado=1
+09:57:31 fila=0 ocupadas=0 demanda=0 workers=2 desejado=1
+09:57:31 ESCALANDO PARA BAIXO 2 -> 1 (alvo: calango-airflow-worker-2)
+09:57:40 fila=0 ocupadas=0 demanda=0 workers=2 desejado=1 (1 drenando)
+09:57:40 DRENANDO calango-airflow-worker-2 tasks_restantes=0
+09:57:49 fila=0 ocupadas=0 demanda=0 workers=2 desejado=1 (1 drenando)
+09:57:49 PARANDO calango-airflow-worker-2 (vazio; SIGTERM / warm shutdown)
+09:57:52 REMOVIDO calango-airflow-worker-2
+09:58:01 fila=0 ocupadas=0 demanda=0 workers=1 desejado=1
+09:58:10 fila=0 ocupadas=0 demanda=0 workers=1 desejado=1
+09:58:19 fila=0 ocupadas=0 demanda=0 workers=1 desejado=1

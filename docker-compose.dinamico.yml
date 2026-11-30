@@ -1,0 +1,29 @@
+# Etapa 2: um único serviço, replicado com --scale airflow-worker=N.
+# Sem container_name, hostname ou porta fixa, que impediriam as réplicas.
+services:
+  airflow-worker:
+    extends: {file: docker-compose.base.yml, service: worker-template}
+    profiles: !reset []
+
+  # Etapa 3: só sobe com --profile autoscale.
+  autoscaler:
+    build: ./autoscaler
+    image: calango-autoscaler:1.0
+    profiles: [autoscale]
+    environment:
+      BROKER_URL: redis://redis:6379/0
+      MIN_WORKERS: "1"
+      MAX_WORKERS: "5"
+      WORKER_CONCURRENCY: "2"
+      POLL_SECONDS: "5"
+      COOLDOWN_SECONDS: "30"
+      TZ: America/Sao_Paulo
+    volumes:
+      # Dá controle total do Docker do host: aceitável só neste laboratório.
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./docker-compose.base.yml:/project/docker-compose.base.yml:ro
+      - ./docker-compose.dinamico.yml:/project/docker-compose.dinamico.yml:ro
+    networks: [calango]
+    restart: unless-stopped
+    depends_on:
+      redis: {condition: service_healthy}

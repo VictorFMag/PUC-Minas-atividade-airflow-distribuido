@@ -1,0 +1,7 @@
+# Etapa 1: exatamente 3 workers, cada um declarado como um serviço.
+services:
+  airflow-worker-1: &worker
+    extends: {file: docker-compose.base.yml, service: worker-template}
+    profiles: !reset []
+  airflow-worker-2: *worker
+  airflow-worker-3: *worker
