@@ -2,18 +2,22 @@
 import base64
 import html
 import re
+from itertools import count
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parent.parent
 EV = RAIZ / "evidencias"
+numero_figura = count(1)
 
 
 def img(nome, legenda):
     dados = base64.b64encode((EV / nome).read_bytes()).decode()
-    return (f'<figure><img src="data:image/png;base64,{dados}">'
-            f"<figcaption>Print: {legenda}</figcaption></figure>")
+    # ABNT: identificação acima da figura e fonte abaixo.
+    return (f"<figure><figcaption>Figura {next(numero_figura)}: {legenda}</figcaption>"
+            f'<img src="data:image/png;base64,{dados}">'
+            '<div class="fonte">Fonte: Autoria própria (2026).</div></figure>')
 
 
 def term(nome, ultimas=None, filtro=None):
@@ -29,15 +33,16 @@ def term(nome, ultimas=None, filtro=None):
 
 
 CSS = """
-@page{size:A4;margin:16mm 14mm}
-body{font:10.5pt/1.45 'Segoe UI',Arial,sans-serif;color:#1c2b3a}
-h1{color:#007c89;font-size:21pt;margin:0}h2{color:#007c89;font-size:14pt;margin:20px 0 6px;break-after:avoid}
-h3{font-size:11pt;margin:12px 0 4px;break-after:avoid}
-figure{margin:8px 0;break-inside:avoid}img{width:100%;border:1px solid #ccd5dc}
-figcaption,.t{font-size:8.5pt;color:#566573}.t{margin-top:8px;break-after:avoid}
-pre{background:#14202b;color:#e3edf5;padding:8px;font:6.3pt/1.35 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:2px 0 8px}
-table{border-collapse:collapse;width:100%;font-size:9.5pt}td,th{border:1px solid #ccd5dc;padding:4px 7px;text-align:left;vertical-align:top}
-th{background:#e8f4f5}tr{break-inside:avoid}code{font-family:Consolas,monospace;font-size:9pt}
+@page{size:A4;margin:20mm 18mm}
+body{font:11pt/1.5 Arial,sans-serif;color:#000}
+h1{font-size:20pt;font-weight:normal;margin:0}h2{font-size:15pt;font-weight:normal;margin:20px 0 6px;break-after:avoid}
+h3{font-size:12pt;font-weight:bold;margin:12px 0 4px;break-after:avoid}
+figure{margin:14px 0;break-inside:avoid;text-align:center}img{width:100%}
+figcaption,.fonte{font-size:10pt}figcaption{margin-bottom:4px}
+.t{font-size:10pt;margin-top:8px;break-after:avoid}
+pre{border:1px solid #000;padding:6px;font:6pt/1.35 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:2px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:10pt}td,th{border:1px solid #000;padding:5px 7px;text-align:left;vertical-align:top}
+tr{break-inside:avoid}code{font-family:Arial,sans-serif;font-size:inherit}
 """
 
 CORPO = f"""
@@ -148,6 +153,6 @@ with sync_playwright() as p:
                      f"<style>{CSS}</style><body>{CORPO}</body></html>")
     page.pdf(path=str(RAIZ / "relatorio.pdf"), prefer_css_page_size=True, print_background=True,
              display_header_footer=True, header_template="<span></span>",
-             footer_template='<div style="font-size:8px;width:100%;text-align:center">'
+             footer_template='<div style="font-family:Arial;font-size:8px;width:100%;text-align:center">'
                              '<span class="pageNumber"></span>/<span class="totalPages"></span></div>')
     navegador.close()
