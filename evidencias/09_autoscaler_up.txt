@@ -1,5 +1,0 @@
-$ docker compose -f docker-compose.base.yml -f docker-compose.dinamico.yml --profile autoscale up -d --no-deps autoscaler
- Container calango-autoscaler-1 Creating 
- Container calango-autoscaler-1 Created 
- Container calango-autoscaler-1 Starting 
- Container calango-autoscaler-1 Started 

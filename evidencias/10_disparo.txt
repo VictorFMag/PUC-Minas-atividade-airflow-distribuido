@@ -1,2 +1,0 @@
-$ bash scripts/pico.sh pico_final 5 40
-disparadas: pico_final_1 pico_final_2 pico_final_3 pico_final_4 pico_final_5

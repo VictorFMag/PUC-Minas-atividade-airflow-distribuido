@@ -1,7 +1,6 @@
 """Gera relatorio.pdf a partir dos arquivos reais em evidencias/."""
 import base64
 import html
-import re
 from itertools import count
 from pathlib import Path
 
@@ -12,24 +11,26 @@ EV = RAIZ / "evidencias"
 numero_figura = count(1)
 
 
-def img(nome, legenda):
-    dados = base64.b64encode((EV / nome).read_bytes()).decode()
+def img(nome, legenda, altura=None):
+    """`altura` (px do original) corta só a área vazia no fim do print."""
+    bruto = (EV / nome).read_bytes()
+    largura = int.from_bytes(bruto[16:20], "big")
+    corte = (f' style="aspect-ratio:{largura}/{altura};object-fit:cover;object-position:top"'
+             if altura else "")
+    dados = base64.b64encode(bruto).decode()
     # ABNT: identificação acima da figura e fonte abaixo.
     return (f"<figure><figcaption>Figura {next(numero_figura)}: {legenda}</figcaption>"
-            f'<img src="data:image/png;base64,{dados}">'
+            f'<img{corte} src="data:image/png;base64,{dados}">'
             '<div class="fonte">Fonte: Autoria própria (2026).</div></figure>')
 
 
-def term(nome, ultimas=None, filtro=None):
-    texto = (EV / nome).read_text(encoding="utf-8", errors="replace")
-    linhas = [re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", l).rstrip() for l in texto.splitlines()]
-    nota = ""
-    if filtro:
-        linhas, nota = [l for l in linhas if re.search(filtro, l)], " (linhas filtradas)"
-    if ultimas and len(linhas) > ultimas:
-        linhas, nota = linhas[-ultimas:], f" (últimas {ultimas} linhas)"
-    return (f'<div class="t">Saída de terminal: evidencias/{nome}{nota}</div>'
-            f"<pre>{html.escape(chr(10).join(linhas).strip())}</pre>")
+def codigo(arquivo, inicio, fim):
+    """Trecho literal do arquivo, da linha que contém `inicio` até a que contém `fim`."""
+    linhas = (RAIZ / arquivo).read_text(encoding="utf-8").splitlines()
+    a = next(i for i, l in enumerate(linhas) if inicio in l)
+    b = next(i for i, l in enumerate(linhas) if i >= a and fim in l)
+    return (f'<div class="t">Trecho de {arquivo}</div>'
+            f"<pre>{html.escape(chr(10).join(linhas[a:b + 1]))}</pre>")
 
 
 CSS = """
@@ -40,7 +41,7 @@ h3{font-size:12pt;font-weight:bold;margin:12px 0 4px;break-after:avoid}
 figure{margin:14px 0;break-inside:avoid;text-align:center}img{width:100%}
 figcaption,.fonte{font-size:10pt}figcaption{margin-bottom:4px}
 .t{font-size:10pt;margin-top:8px;break-after:avoid}
-pre{border:1px solid #000;padding:6px;font:6pt/1.35 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:2px 0 10px}
+pre{border:1px solid #000;padding:6px;font:8pt/1.35 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:2px 0 10px}
 table{border-collapse:collapse;width:100%;font-size:10pt}td,th{border:1px solid #000;padding:5px 7px;text-align:left;vertical-align:top}
 tr{break-inside:avoid}code{font-family:Arial,sans-serif;font-size:inherit}
 """
@@ -62,31 +63,47 @@ a integridade e calcula o total de vendas.</p>
 <p>As DAGs fazem parte da imagem, então todo worker novo usa o mesmo código. Os logs ficam em um volume
 compartilhado e continuam disponíveis depois que um worker é removido. Cada worker executa até 2 tasks.</p>
 
+<p>API: https://fakestoreapi.com/docs<br>
+Código: https://github.com/VictorFMag/PUC-Minas-atividade-airflow-distribuido</p>
+{codigo('dags/fakestore_pipeline.py', '@dag(', 'def fakestore_pipeline')}
+{codigo('dags/fakestore_pipeline.py', '    @task', '"phone", "city", "street"')}
+{codigo('dags/fakestore_pipeline.py', 'consolidar(capturar_users()', 'consolidar(capturar_users()')}
+
 <h2>2. Carregamento dos serviços em grupos</h2>
-<h3>2.1 Bancos e Redis</h3>{term('01_infra.txt')}
-<h3>2.2 Inicialização do Airflow</h3>{term('02_init.txt', ultimas=6)}
-<h3>2.3 Webserver, scheduler e Flower</h3>{term('03_airflow.txt', ultimas=12)}
-<h3>2.4 Três workers fixos</h3>{term('04_workers3.txt')}
+<p>O ambiente já havia sido usado em testes. Para registrar as etapas, os containers foram removidos e criados
+de novo, mantendo os bancos. Por isso, o <code>airflow-init</code> informa que o usuário já existe.</p>
+<h3>2.1 Bancos e Redis</h3>{img('terminal_01_infra.png', 'Inicialização dos bancos e do Redis', 275)}
+<h3>2.2 Inicialização do Airflow</h3>{img('terminal_02_init.png', 'Execução do airflow-init, encerrado com código 0', 415)}
+<h3>2.3 Webserver, scheduler e Flower</h3>{img('terminal_03_airflow.png', 'Inicialização do webserver, do scheduler e do Flower', 370)}
+<h3>2.4 Três workers fixos</h3>
+{codigo('docker-compose.fixo.yml', 'services:', 'airflow-worker-3')}
+{img('terminal_04_workers3.png', 'Inicialização dos 3 workers fixos, todos respondendo', 590)}
 
 <h2>3. Execução com 3 workers fixos</h2>
-<p>As três capturas começaram no mesmo segundo, cada uma em um worker (coluna <code>worker</code>).</p>
-{img('flower_3.png', 'Flower com 3 workers online')}
-{img('graph_fixo.png', 'Graph da execução fixo_3_workers')}
-{term('05_execucao_fixa.txt')}
+<p>As três capturas, com 20 s simulados, começaram no mesmo segundo, cada uma em um worker (coluna
+<code>worker</code>). O banco recebeu 10 usuários, 20 produtos e 7 carrinhos, sem itens órfãos.</p>
+{img('flower_3.png', 'Flower com 3 workers online', 440)}
+{img('graph_fixo.png', 'Graph da execução entrega_fixo_1')}
+{img('terminal_05_execucao_fixa.png', 'Tasks executadas e dados gravados no banco', 440)}
 
-<h2>4. Parada e destruição dos workers</h2>{term('06_destruir.txt')}
+<h2>4. Parada e destruição dos workers</h2>
+<p>Depois dos comandos <code>stop</code> e <code>rm</code>, nenhum worker aparece no <code>ps -a</code>, que
+também lista containers parados.</p>
+{img('terminal_06_destruir.png', 'Parada e destruição dos 3 workers', 420)}
 
 <h2>5. Quantidade dinâmica de workers</h2>
 <p>Os três serviços fixos deram lugar a um único serviço <code>airflow-worker</code>, sem nome, hostname ou
-porta fixa, replicado com <code>--scale</code>. Nos prints desta seção, os workers <i>Offline</i> são os já
-destruídos, que o Flower mantém no histórico.</p>
-<h3>5.1 Cinco workers</h3>{term('07_scale5.txt', ultimas=38)}
-{img('flower_5.png', 'Flower com 5 workers online')}
+porta fixa, replicado com <code>--scale</code>. Nos prints do Flower desta seção, os workers <i>Offline</i> são
+os já destruídos, que ele mantém no histórico.</p>
+{codigo('docker-compose.dinamico.yml', 'services:', 'profiles: !reset')}
+<h3>5.1 Cinco workers</h3>
+{img('terminal_07_scale5.png', 'Inicialização dos 5 workers com --scale', 860)}
+{img('flower_5.png', 'Flower com 5 workers online', 650)}
 <h3>5.2 Redução para dois, sem derrubar os serviços</h3>
 <p>O <code>StartedAt</code> dos bancos, Redis, scheduler, webserver e Flower é igual antes (5.1) e depois (5.2):
 nenhum deles foi reiniciado. O <code>airflow-init</code>, que só prepara o banco e termina, foi executado de novo pelo Compose.</p>
-{term('08_scale2.txt')}
-{img('flower_2.png', 'Flower com 2 workers online')}
+{img('terminal_08_scale2.png', 'Redução de 5 para 2 workers', 730)}
+{img('flower_2.png', 'Flower com 2 workers online', 650)}
 
 <h2>6. Escala automática (1 a 5 workers)</h2>
 <h3>6.1 Abordagem escolhida</h3>
@@ -116,34 +133,41 @@ o Celery faz <i>warm shutdown</i>, com até 5 min de tolerância. Um worker em d
 aceitável neste laboratório; em produção, a recomendação é KEDA. Um worker novo leva cerca de 20 s para começar a
 receber tasks. A drenagem protege contra a redução de workers, não contra uma queda abrupta da máquina.</p>
 
-<h3>6.3 Início do autoscaler</h3>{term('09_autoscaler_up.txt')}
+<h3>6.3 Início do autoscaler</h3>
+<p>O autoscaler começou com os 2 workers da etapa anterior e, sem demanda, reduziu para 1 antes do pico.
+Essa remoção aparece no início da Figura 15.</p>
+{img('terminal_09_autoscaler.png', 'Inicialização do autoscaler, com mínimo de 1 e máximo de 5 workers', 215)}
 <h3>6.4 Pico: 5 execuções simultâneas</h3>
-<p>Foram 5 execuções simultâneas, com 15 capturas de 40 s. O enunciado sugere 20 s; o tempo maior permitiu registrar
-os 5 workers no Flower. O Flower foi reiniciado antes deste teste para limpar o histórico. Um pico anterior, com
-capturas de 20 s (execuções <code>blackfriday_*</code>), também foi de 1 a 5 e voltou a 1, sem falhas.</p>
-{term('10_disparo.txt')}
-{img('flower_pico.png', 'Flower durante o pico: 5 workers online e 10 tasks ativas')}
-<h3>6.5 Log completo do autoscaler: 1 → 5 → 1</h3>{term('11_autoscaler_pico.txt')}
-{img('flower_pos_pico.png', 'Flower depois do pico: 1 worker online')}
+<p>Foram 5 execuções simultâneas, com 15 capturas de 40 s. O enunciado dá 20 s como exemplo; o tempo maior permitiu
+registrar os 5 workers no Flower. Ele foi reiniciado antes do pico para limpar o histórico. Com 13 tasks na
+fila e 2 em execução (demanda 15), o autoscaler foi de 1 para 5 workers.</p>
+{img('terminal_10_disparo.png', 'Disparo de 5 execuções simultâneas', 100)}
+{img('terminal_11_subida.png', 'Autoscaler aumentando de 1 para 5 workers', 410)}
+{img('flower_pico.png', 'Flower durante o pico: 5 workers online e 10 tasks ativas', 500)}
+<h3>6.5 Redução depois do pico</h3>
+<p>Com a queda da demanda, o autoscaler removeu um worker por vez, até restar 1.</p>
+{img('terminal_12_descida.png', 'Autoscaler reduzindo de 5 para 1 worker', 450)}
+{img('flower_pos_pico.png', 'Flower depois do pico: 1 worker online', 500)}
+<p>No Flower, os totais de <i>Processed</i> e <i>Succeeded</i> são diferentes. Por isso, o resultado foi conferido no
+banco do Airflow, na próxima figura.</p>
 <h3>6.6 Resultado: 20 tasks com sucesso na primeira tentativa</h3>
-{img('graph_pico.png', 'Graph da execução pico_final_5, sem falhas')}
-{term('12_tasks_pico.txt')}
+{img('terminal_13_tasks_pico.png', 'As 20 tasks do pico, todas com sucesso', 470)}
+{''.join(img(f'graph_pico_{i}.png', f'Graph da execução entrega_pico_{i}, sem falhas') for i in range(1, 6))}
 
 <h2>7. Teste extra: redução com o worker ocupado</h2>
-<p>No pico, os workers removidos já estavam vazios. Para testar a redução durante uma task, foi feito antes do
-pico final um teste com 3 workers, iniciados manualmente, e uma captura de 100 s em cada um. O autoscaler escolheu
-o <code>airflow-worker-2</code> (<code>7a1c05949c01</code>), que executava <code>capturar_products</code>. A task terminou com
-sucesso, na primeira tentativa, às 09:51:06; o worker só foi removido às 09:51:29.</p>
-{term('13_drenagem.txt')}
-{img('graph_drenagem.png', 'Graph da execução drenagem_1, sem falhas')}
+<p>No pico, os workers removidos já estavam vazios. Para testar a redução durante uma task, foram iniciados
+3 workers manualmente, com uma captura de 100 s em cada um. O autoscaler escolheu o <code>airflow-worker-2</code>
+(<code>8661f10ec78b</code>), que executava <code>capturar_carts</code>. A task terminou com sucesso, na primeira
+tentativa, às 10:37:40; o worker só foi removido às 10:37:59.</p>
+{img('terminal_14_drenagem.png', 'Worker removido somente depois do fim da task', 385)}
+{img('graph_drenagem.png', 'Graph da execução entrega_drenagem_1, sem falhas')}
 
 <h2>8. Conclusão</h2>
-<p>Com todas as execuções somadas, as 72 tasks terminaram com sucesso, sem nova tentativa. O total inclui as
-execuções agendadas e 5 execuções (<code>pico_1</code> a <code>pico_5</code>) de um primeiro teste descartado: nele, o
-autoscaler ainda não funcionava por incompatibilidade entre as versões do kombu e do redis. As tasks terminaram,
-mas os workers não escalaram. O problema foi corrigido fixando as mesmas versões usadas pelos workers.</p>
-{term('14_todas_tasks.txt')}
-<p>A capacidade acompanhou a demanda dentro do limite de 1 a 5 workers, sem manter os 5 ligados o dia todo.</p>
+<p>Nas 7 execuções registradas neste relatório, as 28 tasks terminaram com sucesso na primeira tentativa.
+A capacidade acompanhou a demanda dentro do limite de 1 a 5 workers, sem manter os 5 ligados o dia todo.</p>
+<p>O histórico à esquerda dos Graphs também mostra execuções de testes anteriores. No primeiro teste do
+autoscaler, uma incompatibilidade entre as versões do kombu e do redis impediu a escala, embora as tasks
+tenham terminado. O problema foi corrigido fixando as mesmas versões usadas pelos workers.</p>
 """
 
 with sync_playwright() as p:

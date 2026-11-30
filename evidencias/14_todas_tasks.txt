@@ -1,5 +1,0 @@
-  state  | try_number | count 
----------+------------+-------
- success |          1 |    72
-(1 row)
-

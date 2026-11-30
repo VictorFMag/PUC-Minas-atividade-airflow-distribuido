@@ -10,6 +10,7 @@ DIN="docker compose -f docker-compose.base.yml -f docker-compose.dinamico.yml --
 
 # 1. Três workers fixos
 $FIXO up -d --build
+$FIXO exec airflow-scheduler airflow dags reserialize   # registra a DAG no banco
 $FIXO exec airflow-scheduler airflow dags unpause fakestore_pipeline
 
 # 2. Parar e destruir os workers
@@ -31,4 +32,6 @@ $DIN down
 ```
 
 Depois de alterar a DAG, refaça a imagem e recrie os containers.
+`scripts/print_terminal.ps1` captura uma etapa de `scripts/etapas` em uma janela real do terminal.
+As etapas 12 e 14 usam horários fixos (`--since`) da rodada registrada no relatório.
 `scripts/prints.py` e `scripts/relatorio.py` exigem `pip install playwright` e o Google Chrome.

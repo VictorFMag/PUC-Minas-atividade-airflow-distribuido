@@ -1,43 +1,37 @@
-# log do autoscaler
-09:49:08 fila=0 ocupadas=0 demanda=0 workers=3 desejado=1
-09:49:08 Há worker sem resposta; redução adiada
-09:49:17 fila=0 ocupadas=0 demanda=0 workers=3 desejado=1
-09:49:17 Há worker sem resposta; redução adiada
-09:49:26 fila=0 ocupadas=0 demanda=0 workers=3 desejado=1
-09:49:35 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2
-09:49:44 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2
-09:49:54 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2
-09:50:03 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2
-09:50:03 ESCALANDO PARA BAIXO 3 -> 2 (alvo: calango-airflow-worker-2)
-09:50:12 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2 (1 drenando)
-09:50:12 DRENANDO calango-airflow-worker-2 tasks_restantes=1
-09:50:21 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2 (1 drenando)
-09:50:21 DRENANDO calango-airflow-worker-2 tasks_restantes=1
-09:50:30 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2 (1 drenando)
-09:50:30 DRENANDO calango-airflow-worker-2 tasks_restantes=1
-09:50:39 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2 (1 drenando)
-09:50:39 DRENANDO calango-airflow-worker-2 tasks_restantes=1
-09:50:49 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2 (1 drenando)
-09:50:49 DRENANDO calango-airflow-worker-2 tasks_restantes=1
-09:50:58 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2 (1 drenando)
-09:50:58 DRENANDO calango-airflow-worker-2 tasks_restantes=1
-09:51:07 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2 (1 drenando)
-09:51:07 DRENANDO calango-airflow-worker-2 tasks_restantes=1
-09:51:16 fila=0 ocupadas=0 demanda=0 workers=3 desejado=1 (1 drenando)
-09:51:16 DRENANDO calango-airflow-worker-2 tasks_restantes=0
-09:51:25 fila=0 ocupadas=0 demanda=0 workers=3 desejado=1 (1 drenando)
-09:51:25 PARANDO calango-airflow-worker-2 (vazio; SIGTERM / warm shutdown)
-09:51:29 REMOVIDO calango-airflow-worker-2
-
-# containers -> hostname (restantes)
-calango-airflow-worker-3 44208ea304fb
-calango-airflow-worker-1 9b4804e7e226
-
-   run_id   |      task_id      |  state  | tentativa |    worker    |  inicio  |   fim    | fila_s 
-------------+-------------------+---------+-----------+--------------+----------+----------+--------
- drenagem_1 | capturar_users    | success |         1 | 9b4804e7e226 | 09:49:24 | 09:51:05 |    0.5
- drenagem_1 | capturar_products | success |         1 | 7a1c05949c01 | 09:49:24 | 09:51:06 |    0.6
- drenagem_1 | capturar_carts    | success |         1 | 44208ea304fb | 09:49:24 | 09:51:06 |    0.6
- drenagem_1 | consolidar        | success |         1 | 9b4804e7e226 | 09:51:07 | 09:51:07 |    0.5
+10:35:38 fila=0 ocupadas=0 demanda=0 workers=1 desejado=1
+10:35:48 fila=0 ocupadas=0 demanda=0 workers=3 desejado=1
+10:35:48 Há worker sem resposta; redução adiada
+10:35:57 fila=0 ocupadas=0 demanda=0 workers=3 desejado=1
+10:35:57 Há worker sem resposta; redução adiada
+10:36:06 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2
+10:36:15 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2
+10:36:24 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2
+10:36:34 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2
+10:36:43 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2
+10:36:43 ESCALANDO PARA BAIXO 3 -> 2 (alvo: calango-airflow-worker-2)
+10:36:52 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2 (1 drenando)
+10:36:52 DRENANDO calango-airflow-worker-2 tasks_restantes=1
+10:37:01 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2 (1 drenando)
+10:37:01 DRENANDO calango-airflow-worker-2 tasks_restantes=1
+10:37:10 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2 (1 drenando)
+10:37:10 DRENANDO calango-airflow-worker-2 tasks_restantes=1
+10:37:19 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2 (1 drenando)
+10:37:19 DRENANDO calango-airflow-worker-2 tasks_restantes=1
+10:37:29 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2 (1 drenando)
+10:37:29 DRENANDO calango-airflow-worker-2 tasks_restantes=1
+10:37:38 fila=0 ocupadas=3 demanda=3 workers=3 desejado=2 (1 drenando)
+10:37:38 DRENANDO calango-airflow-worker-2 tasks_restantes=1
+10:37:47 fila=0 ocupadas=0 demanda=0 workers=3 desejado=1 (1 drenando)
+10:37:47 DRENANDO calango-airflow-worker-2 tasks_restantes=0
+10:37:56 fila=0 ocupadas=0 demanda=0 workers=3 desejado=1 (1 drenando)
+10:37:56 PARANDO calango-airflow-worker-2 (vazio; SIGTERM / warm shutdown)
+10:37:59 REMOVIDO calango-airflow-worker-2
+10:38:08 fila=0 ocupadas=0 demanda=0 workers=2 desejado=1
+       run_id       |      task_id      |  state  | tentativa |    worker    |  inicio  |   fim    | fila_s 
+--------------------+-------------------+---------+-----------+--------------+----------+----------+--------
+ entrega_drenagem_1 | capturar_users    | success |         1 | ea652ba78fae | 10:35:58 | 10:37:39 |    0.5
+ entrega_drenagem_1 | capturar_carts    | success |         1 | 8661f10ec78b | 10:35:58 | 10:37:40 |    0.7
+ entrega_drenagem_1 | capturar_products | success |         1 | c2a9768b8ed0 | 10:35:58 | 10:37:40 |    0.7
+ entrega_drenagem_1 | consolidar        | success |         1 | ea652ba78fae | 10:37:40 | 10:37:41 |    0.4
 (4 rows)
 
